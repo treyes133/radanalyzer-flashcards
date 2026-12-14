@@ -1,0 +1,6 @@
+{
+  "projects": {
+    "default": "radanalyzer-flashcards",
+    "radanalyzer": "radanalyzer"
+  }
+}
