@@ -1,0 +1,40 @@
+{
+  "hosting": {
+    "site": "ra-flashcards",
+    "public": "public",
+    "ignore": [
+      "firebase.json",
+      "firebase.*.json",
+      "**/.*",
+      "**/node_modules/**"
+    ],
+    "rewrites": [
+      {
+        "source": "/api/**",
+        "function": {
+          "functionId": "flashcards_api",
+          "region": "us-central1"
+        }
+      },
+      {
+        "source": "**",
+        "destination": "/index.html"
+      }
+    ]
+  },
+  "functions": [
+    {
+      "source": "functions",
+      "codebase": "flashcards",
+      "runtime": "python311",
+      "ignore": ["venv", ".git", "__pycache__", "*.local"]
+    }
+  ],
+  "firestore": [
+    {
+      "database": "flashcards",
+      "rules": "firestore.radanalyzer.rules",
+      "indexes": "firestore.indexes.json"
+    }
+  ]
+}

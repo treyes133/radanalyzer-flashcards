@@ -1,0 +1,12 @@
+rules_version = '2';
+// Rules for the named "flashcards" database in project radanalyzer.
+// The site never talks to Firestore directly: every read/write goes through
+// the flashcards_api function (Admin SDK, which bypasses rules). So client
+// access is closed here, unlike the open rules on the old project.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}
